@@ -14,31 +14,34 @@ type ListNode struct{
 //The Goal : l1[2, 4, 3] + l2[5, 6, 4] = [8, 0, 7]
 //When working with LinkedList think about the HEAD, TAIL, CURRENT_VALUE, NEXT_VALUE and LOOP
 //Work on purpose
-func AddTwoNumbers(l1 *ListNode, l2 *ListNode) *ListNode{
-	head := &ListNode{Val: 0}
-	current := head
-	for l1 != nil || l2 != nil {
-		sum := 0
-		if l1 != nil{
-			sum += l1.Val
-		}
+func AddTwoNumbers(l1 *ListNode, l2 *ListNode) *ListNode {
+    head := &ListNode{Val: 0}
+    current := head
+    carry := 0
 
-		if l2 != nil{
-			sum += l2.Val
-		}
-		
-		current.Next = &ListNode{Val: sum}
-		current = current.Next
+    for l1 != nil || l2 != nil{
+        sum := 0
+        if l1 != nil{
+            sum += l1.Val
+            l1 = l1.Next
+        }
 
-		if l1 != nil {
-			l1 = l1.Next
-		}
+        if l2 != nil{
+            sum += l2.Val
+            l2 = l2.Next
+        }
+        sum += carry
+        carry = sum / 10
+        sum %= 10
+        current.Next = &ListNode{Val: sum}
+        current = current.Next
+    }
 
-		if l2 != nil {
-			l2 = l2.Next
-		}
-	}
-	return head.Next
+    if carry != 0{
+        current.Next = &ListNode{Val: carry}
+    }
+
+    return head.Next
 }
 
 // For LinkedList creation from an array as input
